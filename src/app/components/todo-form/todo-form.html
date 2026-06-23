@@ -1,0 +1,13 @@
+<div class="flex gap-2 mb-6">
+  <input
+    [(ngModel)]="newTodo"
+    (keyup.enter)="addTodo()"
+    placeholder="Koi kaam likho..."
+    class="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-700"
+  />
+  <button
+    (click)="addTodo()"
+    class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+    Add
+  </button>
+</div>

@@ -1,0 +1,65 @@
+<div class="flex items-center justify-between p-4 rounded-xl border mb-3 transition-all"
+  [class.bg-blue-50]="todo.selected"
+  [class.border-blue-200]="todo.selected"
+  [class.bg-white]="!todo.selected"
+  [class.border-gray-100]="!todo.selected">
+
+  <!-- Normal Mode -->
+  <ng-container *ngIf="!todo.isEditing">
+
+    <!-- Left side -->
+    <div class="flex items-center gap-3 flex-1">
+
+      <!-- Select checkbox -->
+      <input
+        type="checkbox"
+        [checked]="todo.selected"
+        (change)="onSelect()"
+        class="w-4 h-4 accent-blue-500 cursor-pointer"
+      />
+
+      
+      <!-- Text -->
+      <span
+        [class.line-through]="todo.done"
+        [class.text-gray-400]="todo.done"
+        class="text-gray-700">
+        {{ todo.text }}
+      </span>
+    </div>
+
+    <!-- Right side buttons -->
+    <div class="flex items-center gap-2">
+      <button (click)="startEdit()"
+        class="text-blue-400 hover:text-blue-600 hover:bg-blue-50 p-2 rounded-lg transition-colors">
+        ✏️
+      </button>
+      <button (click)="onDelete()"
+        class="text-red-400 hover:text-red-600 hover:bg-red-50 p-2 rounded-lg transition-colors">
+        ✕
+      </button>
+    </div>
+
+  </ng-container>
+
+  <!-- Edit Mode -->
+  <ng-container *ngIf="todo.isEditing">
+    <div class="flex items-center gap-2 w-full">
+      <input
+        [(ngModel)]="editText"
+        (keyup.enter)="saveEdit()"
+        (keyup.escape)="cancelEdit()"
+        class="flex-1 border border-blue-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 text-gray-700"
+      />
+      <button (click)="saveEdit()"
+        class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded-lg transition-colors">
+        ✓
+      </button>
+      <button (click)="cancelEdit()"
+        class="bg-gray-200 hover:bg-gray-300 text-gray-600 px-3 py-2 rounded-lg transition-colors">
+        ✕
+      </button>
+    </div>
+  </ng-container>
+
+</div>
